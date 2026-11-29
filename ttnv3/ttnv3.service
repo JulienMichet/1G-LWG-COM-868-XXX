@@ -1,0 +1,14 @@
+[Unit]
+Description=1GATE LoRa packet forwarder (The Things Stack v3, EU868)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/ttnv3/bin
+ExecStart=/opt/ttnv3/bin/start.sh
+SyslogIdentifier=1gate-ttnv3
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
